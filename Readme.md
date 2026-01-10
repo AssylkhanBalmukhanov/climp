@@ -38,6 +38,7 @@ A versatile command-line tool written in C that enables users to perform geometr
 * **CUnit**: Unit testing framework (Download handled automatically by Makefile).
 * **curl**: Required to download dependencies.
 * **stb_image / stb_image_write**: Single-header C libraries (Download handled automatically by Makefile).
+* **Valgrind**: (Optional) Required only for running memory leak tests
 
 ## Build Instructions
 
