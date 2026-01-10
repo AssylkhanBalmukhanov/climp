@@ -1,47 +1,88 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/w1PSME4Z)
-# Project Name (example, change according to your project)
+# CLIMP (Command Line Image Manipulation Program)
 
-Brief project description.
+A versatile command-line tool written in C that enables users to perform geometric transformations and color manipulations on images. It utilizes the lightweight `stb_image` libraries for file handling and supports standard formats like JPEG and PNG.
 
-## Features (example, change according to your project)
+## Features
 
-1. Feature 1
-    - Description
-    - Acceptance criteria
+### Resize Image
+* **Description**: Resizes an input image to specific width and height dimensions using the Nearest Neighbor interpolation algorithm.
+* **Acceptance criteria**:
+    * The program accepts `-resize <width> <height>` flags.
+    * The output image matches the exact dimensions provided.
+    * The image content is scaled appropriately without memory errors.
 
-2. Feature 2
-    - Description
-    - Acceptance criteria
+### Crop Image
+* **Description**: Extracts a rectangular region from the image based on coordinates and dimensions provided by the user.
+* **Acceptance criteria**:
+    * The program accepts `-crop <x> <y> <width> <height>` flags.
+    * The output image consists only of the pixels within the specified rectangle.
+    * If coordinates are out of bounds, the program handles it gracefully (does not crash).
 
-3. Feature 3
-    - Description
-    - Acceptance criteria
+### Rotate Image
+* **Description**: Rotates the image 90 degrees in either a clockwise or counter-clockwise direction.
+* **Acceptance criteria**:
+    * The program accepts `-rotate <cw|ccw>` flags.
+    * The output image width and height are swapped compared to the input.
+    * The pixel orientation matches the specified direction.
 
-## Dependencies (example, change according to your project)
+### Optional Filters (Grayscale & Invert)
+* **Description**: Converts images to grayscale or inverts color values.
+* **Acceptance criteria**:
+    * `-gray` produces a black-and-white image using luminance formulas.
+    * `-invert` produces a negative of the image colors.
 
-- GCC
-- Make
+## Dependencies
 
-## Build Instructions (example, change according to your project)
+* **GCC**: GNU Compiler Collection.
+* **Make**: GNU Make build system.
+* **CUnit**: Unit testing framework (Download handled automatically by Makefile).
+* **curl**: Required to download dependencies.
+* **stb_image / stb_image_write**: Single-header C libraries (Download handled automatically by Makefile).
 
-1. Clone the repository:
+## Build Instructions
+
+1.  **Clone the repository:**
+    ```bash
+    git clone <repository_url>
+    cd climp
+    ```
+
+2.  **Install Dependencies:**
+    This command downloads the required `stb` headers and builds `CUnit` locally.
+    ```bash
+    make install_deps
+    ```
+
+3.  **Build the project:**
+    ```bash
+    make
+    ```
+
+4.  **Run tests:**
+    Runs both unit tests (logic) and end-to-end smoke tests.
+    ```bash
+    make test
+    ```
+
+## Usage Examples
+
+**Resize an image to 800x600:**
 ```bash
-git clone 
-cd project-name
+./bin/climp input.jpg output.png -resize 800 600
 ```
-
-2. Build the project:
+**Crop a 100x100 square starting at (x=50, y=50):**
 ```bash
-make
+
+./bin/climp input.jpg output.png -crop 50 50 100 100
 ```
+**Rotate an image 90 degrees clockwise:**
 
-3. Run tests:
 ```bash
-make test
+
+./bin/climp input.jpg output.png -rotate cw
 ```
-
-## Usage Examples (example, change according to your project)
+**Convert an image to grayscale:**
 
 ```bash
-./program_name [arguments]
+./bin/climp input.jpg output.png -gray
 ```
