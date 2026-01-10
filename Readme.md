@@ -66,6 +66,10 @@ A versatile command-line tool written in C that enables users to perform geometr
     ```
 
 ## Usage Examples
+**Seeing usage:**
+```bash
+./bin/climp --help
+```
 
 **Resize an image to 800x600:**
 ```bash
